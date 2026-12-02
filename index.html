@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CLIENTORA accompagne les petites entreprises dans leur présence en ligne : sites internet, visibilité locale et parcours de prise de contact.">
+  <meta name="theme-color" content="#101c32">
+  <title>CLIENTORA — Transformez votre visibilité en opportunités</title>
+  <style>
+    :root {
+      --navy:#101c32; --navy2:#182943; --gold:#c9a568; --gold-light:#e4cfaa;
+      --ink:#172235; --muted:#687386; --paper:#f7f6f2; --white:#fff;
+      --line:#e7e4dc; --radius:18px; --shadow:0 18px 55px rgba(16,28,50,.10);
+      --max:1160px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    button,input,textarea,select{font:inherit}
+    .wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+    .topbar{background:var(--navy);color:#e9e5dc;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+    .topbar .wrap{display:flex;justify-content:space-between;gap:16px;padding:10px 0}
+    header{position:sticky;top:0;z-index:10;background:rgba(247,246,242,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(16,28,50,.08)}
+    nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.16em;font-size:19px;color:var(--navy)}
+    .brand-mark{width:34px;height:34px;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);font-family:Georgia,serif;font-size:21px}
+    .navlinks{display:flex;align-items:center;gap:28px;font-size:13px;font-weight:650;color:#485368}
+    .navlinks a:hover{color:#a17b42}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 21px;border:1px solid var(--gold);background:var(--gold);color:var(--navy);font-size:13px;font-weight:800;letter-spacing:.02em;border-radius:4px;transition:.2s}
+    .btn:hover{background:#d9bc8b;transform:translateY(-1px)}
+    .btn-outline{background:transparent;color:var(--navy);border-color:#b9a17c}
+    .btn-outline:hover{background:#f0e9dc}
+    .menu-btn{display:none;border:1px solid var(--line);background:white;padding:9px 12px;border-radius:4px}
+    .hero{background:var(--navy);color:white;position:relative;overflow:hidden}
+    .hero:after{content:"";position:absolute;width:560px;height:560px;border:1px solid rgba(201,165,104,.24);border-radius:50%;right:-120px;top:-190px;box-shadow:0 0 0 45px rgba(201,165,104,.035),0 0 0 95px rgba(201,165,104,.025)}
+    .hero-grid{min-height:650px;display:grid;grid-template-columns:1.12fr .88fr;align-items:center;gap:50px;padding:85px 0;position:relative;z-index:1}
+    .eyebrow{display:flex;align-items:center;gap:12px;color:var(--gold-light);font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+    .eyebrow:before{content:"";width:32px;height:1px;background:var(--gold)}
+    h1,h2,h3,p{margin-top:0}
+    h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(44px,6vw,76px);line-height:1.04;font-weight:400;letter-spacing:-.035em;margin:24px 0}
+    h1 em{color:var(--gold-light);font-style:italic}
+    .hero-copy{max-width:570px;color:#c5ccda;font-size:17px;margin-bottom:32px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:13px}
+    .hero .btn-outline{color:white;border-color:rgba(255,255,255,.35)}
+    .hero .btn-outline:hover{background:rgba(255,255,255,.08)}
+    .hero-note{margin-top:35px;color:#9da9bc;font-size:12px;letter-spacing:.04em}
+    .hero-card{border:1px solid rgba(201,165,104,.45);padding:15px;background:rgba(255,255,255,.035);box-shadow:0 30px 70px rgba(0,0,0,.2);transform:rotate(1.5deg)}
+    .hero-card-inner{min-height:380px;padding:34px;background:linear-gradient(145deg,#243752,#14233a);display:flex;flex-direction:column;justify-content:space-between}
+    .hero-card-top{display:flex;justify-content:space-between;color:#d9c39e;font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+    .hero-card h2{font-family:Georgia,serif;font-weight:400;font-size:38px;line-height:1.15;color:white;max-width:300px;margin:55px 0 20px}
+    .hero-card p{color:#b7c1d0;font-size:13px;max-width:280px}
+    .card-line{height:1px;background:rgba(201,165,104,.55);width:65px;margin-bottom:15px}
+    .hero-card-bottom{display:flex;justify-content:space-between;align-items:end;color:#d9c39e;font-size:10px;letter-spacing:.15em;text-transform:uppercase}
+    .section{padding:105px 0}
+    .section-white{background:white}
+    .section-head{max-width:700px;margin-bottom:48px}
+    .section-head .eyebrow{color:#9a7848}
+    h2.section-title{font-family:Georgia,serif;font-weight:400;font-size:clamp(35px,4.4vw,54px);line-height:1.12;letter-spacing:-.025em;color:var(--navy);margin:18px 0}
+    .section-intro{color:var(--muted);font-size:16px;max-width:650px}
+    .services{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .service{background:var(--paper);padding:28px 24px;border:1px solid var(--line);min-height:260px;transition:.2s}
+    .service:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#d6c3a2}
+    .num{font-family:Georgia,serif;color:#b38d58;font-size:14px}
+    .service h3{font-family:Georgia,serif;font-size:23px;font-weight:400;color:var(--navy);margin:28px 0 12px}
+    .service p{font-size:13px;color:var(--muted);margin:0}
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+    .statement{background:var(--navy);color:white;padding:54px;position:relative;overflow:hidden}
+    .statement:after{content:"C";position:absolute;right:4px;bottom:-100px;font-family:Georgia,serif;font-size:330px;color:rgba(201,165,104,.07)}
+    .statement h3{font-family:Georgia,serif;font-weight:400;font-size:36px;line-height:1.2;position:relative;z-index:1}
+    .statement p{color:#bac4d2;font-size:14px;position:relative;z-index:1}
+    .checks{list-style:none;padding:0;margin:25px 0 0}
+    .checks li{padding:13px 0;border-bottom:1px solid var(--line);font-size:14px;color:#485368}
+    .checks li:before{content:"✓";color:#a78350;font-weight:800;margin-right:12px}
+    .process{display:grid;grid-template-columns:repeat(4,1fr);gap:25px}
+    .step{border-top:1px solid #c7b18d;padding-top:20px}
+    .step strong{font-family:Georgia,serif;color:#b18a55;font-size:14px}
+    .step h3{font-family:Georgia,serif;font-weight:400;font-size:23px;color:var(--navy);margin:15px 0 8px}
+    .step p{color:var(--muted);font-size:13px}
+    .pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+    .price-card{background:white;border:1px solid var(--line);padding:32px 28px;display:flex;flex-direction:column}
+    .price-card.featured{border:1px solid var(--gold);box-shadow:var(--shadow);position:relative}
+    .ribbon{position:absolute;top:0;right:25px;background:var(--gold);color:var(--navy);font-size:9px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;padding:7px 10px}
+    .price-card .plan{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#9a7848;font-weight:800}
+    .price{font-family:Georgia,serif;font-size:44px;color:var(--navy);margin:15px 0 2px}
+    .price small{font-family:inherit;font-size:14px;color:var(--muted)}
+    .price-desc{font-size:13px;color:var(--muted);min-height:44px}
+    .features{list-style:none;padding:0;margin:20px 0 28px;flex:1}
+    .features li{font-size:13px;padding:9px 0;border-bottom:1px solid #f0eee9;color:#4f5b6d}
+    .features li:before{content:"—";color:#ad8956;margin-right:9px}
+    .price-card .btn{width:100%}
+    .note{font-size:11px;color:#788294;margin-top:18px}
+    .contact{background:var(--navy);color:white}
+    .contact .section-title{color:white}
+    .contact .section-intro{color:#b9c3d1}
+    .contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:75px;align-items:start}
+    .contact-details{margin-top:36px}
+    .contact-details div{padding:15px 0;border-top:1px solid rgba(255,255,255,.15);color:#c6ced9;font-size:13px}
+    .contact-details strong{display:block;color:var(--gold-light);font-size:10px;text-transform:uppercase;letter-spacing:.15em;margin-bottom:5px}
+    form{background:white;color:var(--ink);padding:35px}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+    label{display:block;font-size:11px;font-weight:750;color:#485368;margin-bottom:7px;letter-spacing:.04em}
+    input,textarea,select{width:100%;border:1px solid #e1e3e7;padding:13px 14px;background:#fbfbfa;color:var(--ink);border-radius:3px;outline:none}
+    input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,165,104,.13)}
+    textarea{min-height:120px;resize:vertical}
+    .field{margin-bottom:17px}
+    .full{grid-column:1/-1}
+    .consent{display:flex;gap:10px;align-items:flex-start;font-size:11px;color:#687386;line-height:1.5;margin:6px 0 20px}
+    .consent input{width:auto;margin-top:3px}
+    .consent a{text-decoration:underline}
+    .form-help{font-size:10px;color:#818b9b;margin-top:12px}
+    footer{background:#0b1526;color:#aab4c3;padding:28px 0;font-size:11px}
+    footer .wrap{display:flex;justify-content:space-between;gap:20px;align-items:center}
+    footer strong{color:white;letter-spacing:.16em}
+    footer a{text-decoration:underline}
+    @media(max-width:900px){.hero-grid{grid-template-columns:1fr .8fr;gap:25px}.services{grid-template-columns:repeat(2,1fr)}.split{gap:35px}.pricing{grid-template-columns:1fr}.price-card{max-width:620px;width:100%;margin:auto}.contact-grid{gap:35px}}
+    @media(max-width:680px){
+      .wrap{width:min(100% - 30px,var(--max))}.topbar .wrap{justify-content:center}.topbar span:last-child{display:none}
+      nav{height:68px}.navlinks{display:none;position:absolute;top:68px;left:0;right:0;background:var(--paper);padding:22px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}
+      .navlinks.open{display:flex}.nav-cta{display:none}.menu-btn{display:block}
+      .hero-grid{grid-template-columns:1fr;padding:70px 0 65px;min-height:auto}.hero-card{max-width:440px;margin:12px auto 0}.hero-card-inner{min-height:300px}
+      .section{padding:72px 0}.services{grid-template-columns:1fr}.service{min-height:auto}.split,.contact-grid{grid-template-columns:1fr}.statement{padding:36px}.process{grid-template-columns:1fr 1fr;gap:30px 18px}
+      form{padding:24px 18px}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}
+      footer .wrap{align-items:flex-start;flex-direction:column}
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar"><div class="wrap"><span>Agence digitale · France</span><span>Des outils concrets pour développer votre activité</span></div></div>
+  <header>
+    <nav class="wrap">
+      <a class="brand" href="#accueil" aria-label="CLIENTORA, accueil"><span class="brand-mark">C</span> CLIENTORA</a>
+      <div class="navlinks" id="navlinks">
+        <a href="#services">Services</a><a href="#approche">Notre approche</a><a href="#offres">Offres</a><a href="#contact">Contact</a>
+      </div>
+      <a class="btn nav-cta" href="#contact">Parler de mon projet <span>↗</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Votre partenaire de croissance digitale</div>
+          <h1>Votre savoir-faire mérite une <em>présence remarquable.</em></h1>
+          <p class="hero-copy">CLIENTORA aide les indépendants et les petites entreprises à présenter leur activité avec clarté, à renforcer leur visibilité en ligne et à faciliter les prises de contact.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#contact">Échanger sur mon projet <span>↗</span></a>
+            <a class="btn btn-outline" href="#services">Découvrir nos services</a>
+          </div>
+          <p class="hero-note">Une approche claire · Des prestations définies · Un accompagnement humain</p>
+        </div>
+        <div class="hero-card" aria-label="Présentation de l'approche CLIENTORA">
+          <div class="hero-card-inner">
+            <div class="hero-card-top"><span>CLIENTORA / Studio digital</span><span>01 — 04</span></div>
+            <div><div class="card-line"></div><h2>Le digital, au service de votre activité.</h2><p>Des expériences en ligne pensées pour rendre votre entreprise plus visible et vos services plus faciles à comprendre.</p></div>
+            <div class="hero-card-bottom"><span>Clarté. Présence. Contact.</span><span>France</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white" id="services">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Nos expertises</div>
+          <h2 class="section-title">Les bons outils pour créer de nouvelles opportunités.</h2>
+          <p class="section-intro">Nous concevons des supports digitaux utiles, adaptés à votre activité et à vos clients. Chaque mission commence par la compréhension de vos besoins.</p>
+        </div>
+        <div class="services">
+          <article class="service"><span class="num">01 / WEB</span><h3>Sites internet</h3><p>Un site clair, professionnel et adapté aux mobiles pour présenter vos services et guider vos visiteurs vers la prise de contact.</p></article>
+          <article class="service"><span class="num">02 / LOCAL</span><h3>Visibilité locale</h3><p>Des informations cohérentes et une fiche établissement mieux structurée pour aider les clients proches à vous trouver.</p></article>
+          <article class="service"><span class="num">03 / CONTENU</span><h3>Contenus digitaux</h3><p>Des visuels et des textes utiles pour expliquer votre savoir-faire et communiquer avec régularité.</p></article>
+          <article class="service"><span class="num">04 / CONTACT</span><h3>Parcours de contact</h3><p>Des formulaires et des appels à l'action simples pour faciliter les demandes d'information et de devis.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="approche">
+      <div class="wrap split">
+        <div>
+          <div class="eyebrow">Notre engagement</div>
+          <h2 class="section-title">Du concret, pas des promesses irréalistes.</h2>
+          <p class="section-intro">Chaque entreprise est différente. Nous privilégions les actions utiles, les objectifs compréhensibles et les livrables définis avant le début du projet.</p>
+          <ul class="checks">
+            <li>Un échange pour comprendre votre activité et vos priorités</li>
+            <li>Une proposition et un devis adaptés à votre besoin</li>
+            <li>Un périmètre, un calendrier et des livrables clairs</li>
+            <li>Une présentation du travail et des conseils de prise en main</li>
+          </ul>
+        </div>
+        <div class="statement">
+          <div class="eyebrow">La philosophie CLIENTORA</div>
+          <h3>Une présence en ligne doit être belle, mais surtout utile.</h3>
+          <p>Notre rôle est de rendre votre offre plus lisible et de simplifier le chemin entre une personne intéressée et votre entreprise.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Comment ça marche</div>
+          <h2 class="section-title">Un processus simple, de la première idée à la mise en ligne.</h2>
+        </div>
+        <div class="process">
+          <div class="step"><strong>ÉTAPE 01</strong><h3>Écouter</h3><p>Nous faisons le point sur votre entreprise, vos clients et vos objectifs.</p></div>
+          <div class="step"><strong>ÉTAPE 02</strong><h3>Proposer</h3><p>Vous recevez une recommandation, un devis et un calendrier prévisionnel.</p></div>
+          <div class="step"><strong>ÉTAPE 03</strong><h3>Créer</h3><p>Nous réalisons les éléments prévus et vous partageons les étapes importantes.</p></div>
+          <div class="step"><strong>ÉTAPE 04</strong><h3>Accompagner</h3><p>Nous vérifions le rendu, préparons la livraison et expliquons la prise en main.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="offres">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Nos formules indicatives</div>
+          <h2 class="section-title">Un point de départ adapté à votre projet.</h2>
+          <p class="section-intro">Les tarifs ci-dessous sont des prix de lancement indicatifs. Le périmètre exact, les contenus fournis, les délais et les éventuels frais tiers sont confirmés dans un devis avant toute commande.</p>
+        </div>
+        <div class="pricing">
+          <article class="price-card">
+            <span class="plan">Essentiel</span><div class="price">390 €</div><p class="price-desc">Pour présenter clairement votre activité en ligne.</p>
+            <ul class="features"><li>Site vitrine jusqu'à 4 pages</li><li>Design adapté aux mobiles</li><li>Présentation des services</li><li>Liens et formulaire de contact</li><li>Une série de corrections</li></ul>
+            <a class="btn btn-outline" href="#contact">Demander un devis</a>
+          </article>
+          <article class="price-card featured">
+            <span class="ribbon">Offre complète</span><span class="plan">Visibilité</span><div class="price">690 €</div><p class="price-desc">Pour structurer votre présence et faciliter les demandes.</p>
+            <ul class="features"><li>Tout le pack Essentiel</li><li>Optimisation SEO de base</li><li>Conseils de visibilité locale</li><li>Formulaire de demande de devis</li><li>Deux séries de corrections</li></ul>
+            <a class="btn" href="#contact">Demander un devis</a>
+          </article>
+          <article class="price-card">
+            <span class="plan">Sur mesure</span><div class="price">Dès 990 €</div><p class="price-desc">Pour un besoin plus complet ou des fonctionnalités spécifiques.</p>
+            <ul class="features"><li>Étude du besoin</li><li>Structure et design personnalisés</li><li>Pages et contenus selon devis</li><li>Parcours de contact adapté</li><li>Accompagnement au lancement</li></ul>
+            <a class="btn btn-outline" href="#contact">Parler de mon projet</a>
+          </article>
+        </div>
+        <p class="note">Prix affichés à titre indicatif. Préciser sur les devis le régime de TVA applicable, les éventuels frais d'hébergement, de nom de domaine et les prestations récurrentes.</p>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="wrap contact-grid">
+        <div>
+          <div class="eyebrow">Parlons de votre projet</div>
+          <h2 class="section-title">Et si nous faisions le point sur votre présence en ligne ?</h2>
+          <p class="section-intro">Décrivez-nous votre activité et votre besoin. Nous reviendrons vers vous pour convenir d'un premier échange.</p>
+          <div class="contact-details">
+            <div><strong>Zone d'intervention</strong>France — à distance</div>
+            <div><strong>Réponse</strong>Selon vos disponibilités et le volume de demandes</div>
+            <div><strong>Votre interlocuteur</strong>CLIENTORA — informations légales à compléter avant publication</div>
+          </div>
+        </div>
+        <!-- Remplacez TON-EMAIL par votre adresse réelle dans l'attribut action ci-dessous.
+             FormSubmit enverra un e-mail de confirmation lors de la première utilisation.
+             Consultez ses conditions et sa politique de confidentialité avant utilisation. -->
+        <form action="https://formsubmit.co/TON-EMAIL" method="POST">
+          <input type="hidden" name="_subject" value="Nouvelle demande de contact — CLIENTORA">
+          <input type="hidden" name="_template" value="table">
+          <div class="form-grid">
+            <div class="field"><label for="name">Nom et prénom *</label><input id="name" name="Nom" autocomplete="name" required placeholder="Votre nom"></div>
+            <div class="field"><label for="company">Entreprise</label><input id="company" name="Entreprise" autocomplete="organization" placeholder="Nom de votre entreprise"></div>
+            <div class="field"><label for="email">Adresse e-mail *</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="vous@entreprise.fr"></div>
+            <div class="field"><label for="phone">Téléphone (facultatif)</label><input id="phone" name="Téléphone" type="tel" autocomplete="tel" placeholder="Votre numéro"></div>
+            <div class="field full"><label for="service">Votre besoin</label><select id="service" name="Besoin"><option value="">Choisissez une option</option><option>Création de site internet</option><option>Visibilité locale</option><option>Contenus digitaux</option><option>Formulaire / parcours de contact</option><option>Autre demande</option></select></div>
+            <div class="field full"><label for="message">Parlez-nous de votre projet *</label><textarea id="message" name="Message" required placeholder="Votre activité, votre besoin et votre objectif..."></textarea></div>
+          </div>
+          <label class="consent"><input type="checkbox" name="Consentement" value="J'accepte d'être recontacté au sujet de ma demande." required><span>J'accepte que les informations saisies soient utilisées pour traiter ma demande et être recontacté à ce sujet. Consultez la <a href="politique-confidentialite.html">politique de confidentialité</a>. *</span></label>
+          <button class="btn" type="submit">Envoyer ma demande <span>↗</span></button>
+          <p class="form-help">Les champs marqués d'un * sont obligatoires. N'indiquez pas de données sensibles dans ce formulaire.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div><strong>CLIENTORA</strong><br>Transformez votre visibilité en opportunités.</div>
+      <div>© <span id="year"></span> CLIENTORA · <a href="mentions-legales.html">Mentions légales</a> · <a href="politique-confidentialite.html">Confidentialité</a></div>
+    </div>
+  </footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const menuBtn = document.getElementById('menuBtn');
+    const navlinks = document.getElementById('navlinks');
+    menuBtn.addEventListener('click', () => {
+      const open = navlinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.textContent = open ? '✕' : '☰';
+    });
+    navlinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navlinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.textContent = '☰';
+    }));
+  </script>
+</body>
+</html>
